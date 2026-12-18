@@ -1,0 +1,586 @@
+doc_id: BOEING_2022_10K
+split: dev
+source: FinanceBench pdfs/BOEING_2022_10K.pdf
+sha256: 09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Costs of products and services are separate lines with no cost-of-revenue total.
+- sga is 'General and administrative expense'.
+- Cash roll-forward includes restricted cash (33 and 52).
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 66608
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2021'
+  reported: 62286
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 4187
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2021'
+  reported: 4157
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: rnd
+  statement: income_statement
+  period: '2022'
+  reported: 2852
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: rnd
+  statement: income_statement
+  period: '2021'
+  reported: 2249
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: -3547
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2021'
+  reported: -2902
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 2533
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2021'
+  reported: 2682
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: -5022
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2021'
+  reported: -5033
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 31
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2021'
+  reported: -743
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: -4935
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2021'
+  reported: -4202
+  scale: 1000000
+  page: 55
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: -8.3
+  scale: 1
+  page: 55
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2021'
+  reported: -7.15
+  scale: 1
+  page: 55
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: -8.3
+  scale: 1
+  page: 55
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2021'
+  reported: -7.15
+  scale: 1
+  page: 55
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 14614
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2021'
+  reported: 8052
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 2517
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2021'
+  reported: 2641
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 78151
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2021'
+  reported: 78823
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 109523
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 108666
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 10550
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2021'
+  reported: 10918
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 8057
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2021'
+  reported: 8068
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 137100
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 138552
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 10200
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2021'
+  reported: 9261
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 90052
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 81992
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 51811
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2021'
+  reported: 56806
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 152948
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 153398
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: -15848
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: -14846
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 137100
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 138552
+  scale: 1000000
+  page: 57
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 1979
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2021'
+  reported: 2144
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 3512
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2021'
+  reported: -3416
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 1222
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2021'
+  reported: 980
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: 4370
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2021'
+  reported: 9324
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -1266
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2021'
+  reported: -5600
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2022'
+  reported: -73
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2021'
+  reported: -39
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: 6543
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2021'
+  reported: 269
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 8104
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2021'
+  reported: 7835
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 14647
+  scale: 1000000
+  page: 59
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2021'
+  reported: 8104
+  scale: 1000000
+  page: 59
+  status: verified
+covenants:
+- metric: debt_to_capitalization
+  direction: max
+  threshold: null
+  facility: debt and credit facilities
+  in_compliance_stated: true
+  pages:
+  - 45
+  quote: a limitation on consolidated debt as a percentage of total capital (as defined in the credit agreements)
+- metric: secured_debt_limit
+  direction: max
+  threshold: null
+  facility: debt and credit facilities
+  in_compliance_stated: true
+  pages:
+  - 45
+  quote: a limitation on mortgage debt and sale and leaseback transactions as a percentage of consolidated net tangible assets
+questions:
+- id: BOEING_2022_10K:revenue:value
+  question: What was Boeing's total revenue in fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 66608000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 55
+- id: BOEING_2022_10K:net_income:value
+  question: What was net income attributable to Boeing shareholders in FY2022?
+  kind: value
+  source: generated from gold values
+  answer: -4935000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 55
+- id: BOEING_2022_10K:total_assets:value
+  question: What were Boeing's total assets at the end of fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 137100000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 57
+- id: BOEING_2022_10K:cfo:value
+  question: How much cash did Boeing generate from operating activities in 2022?
+  kind: value
+  source: generated from gold values
+  answer: 3512000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 59
+- id: BOEING_2022_10K:eps_diluted:value
+  question: What was Boeing's diluted EPS for fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: -8.3
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 55
+- id: BOEING_2022_10K:current_ratio:metric
+  question: What was Boeing's current ratio at fiscal year-end 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 1.2162195176120463
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 57
+- id: BOEING_2022_10K:effective_tax_rate:metric
+  question: What was Boeing's effective tax rate in 2022?
+  kind: metric
+  source: generated from gold values
+  answer: -0.006172839506172839
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 55
+- id: BOEING_2022_10K:capex_to_revenue:metric
+  question: What was Boeing's capex as a percentage of revenue in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.018346144607254384
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 55
+  - 59
+- id: BOEING_2022_10K:free_cash_flow:metric
+  question: What was Boeing's free cash flow in fiscal 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 2290000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 59
+- id: BOEING_2022_10K:revenue:growth
+  question: By how much did Boeing's revenue grow from 2021 to 2022?
+  kind: growth
+  source: generated from gold values
+  answer: 0.06938958995600937
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 55

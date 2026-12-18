@@ -1,0 +1,615 @@
+doc_id: AMCOR_2023_10K
+split: dev
+source: FinanceBench pdfs/AMCOR_2023_10K.pdf
+sha256: 84d7a0291a12f4e68352750dccda3754c78eefdf06e0b5462046357a1ed53332
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Inventories are shown as two components with no total line, so no inventories annotation.
+- FY2022 cash roll-forward includes (75) of cash reclassified as held for sale; operating + investing + financing + FX does not equal the net
+  change that year.
+- The 10% negative pledge on secured debt is an incurrence restriction, not a maintenance covenant, and is not annotated.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2023'
+  reported: 14694
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 14544
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2023'
+  reported: 11969.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 11969
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2022'
+  reported: 11724.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 11724
+- concept: gross_profit
+  statement: income_statement
+  period: '2023'
+  reported: 2725
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2022'
+  reported: 2820
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2023'
+  reported: 1246.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 1246
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 1284.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 1284
+- concept: rnd
+  statement: income_statement
+  period: '2023'
+  reported: 101.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 101
+- concept: rnd
+  statement: income_statement
+  period: '2022'
+  reported: 96.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 96
+- concept: operating_income
+  statement: income_statement
+  period: '2023'
+  reported: 1508
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: 1239
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2023'
+  reported: 290.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 290
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 159.0
+  scale: 1000000
+  page: 50
+  status: verified
+  corrected_from: 159
+- concept: pretax_income
+  statement: income_statement
+  period: '2023'
+  reported: 1251
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: 1115
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2023'
+  reported: 193
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 300
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2023'
+  reported: 1048
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: 805
+  scale: 1000000
+  page: 50
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2023'
+  reported: 0.709
+  scale: 1
+  page: 50
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: 0.532
+  scale: 1
+  page: 50
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2023'
+  reported: 0.705
+  scale: 1
+  page: 50
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: 0.529
+  scale: 1
+  page: 50
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2023'
+  reported: 689
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 775
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2023'
+  reported: 1875
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 1935
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2023'
+  reported: 5308
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 5853
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2023'
+  reported: 3762
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 3646
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2023'
+  reported: 5366
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 5285
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2023'
+  reported: 17003
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 17426
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2023'
+  reported: 2690
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 3073
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2023'
+  reported: 4476
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 5103
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2023'
+  reported: 6653
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 6340
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2023'
+  reported: 12913
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 13285
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2023'
+  reported: 4090
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 4141
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2023'
+  reported: 17003
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 17426
+  scale: 1000000
+  page: 52
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2023'
+  reported: 586
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 625
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2023'
+  reported: 1261
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 1526
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2023'
+  reported: 526.0
+  scale: 1000000
+  page: 53
+  status: verified
+  corrected_from: 526
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 527.0
+  scale: 1000000
+  page: 53
+  status: verified
+  corrected_from: 527
+- concept: cfi
+  statement: cash_flow
+  period: '2023'
+  reported: -309
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: -527
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2023'
+  reported: -1025
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -891
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2023'
+  reported: -88
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2022'
+  reported: -108
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2023'
+  reported: -161
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: -75
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2023'
+  reported: 850
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 850
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2023'
+  reported: 689
+  scale: 1000000
+  page: 53
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 775
+  scale: 1000000
+  page: 53
+  status: verified
+covenants:
+- metric: leverage_ratio
+  direction: max
+  threshold: 3.9
+  facility: bank debt facilities
+  in_compliance_stated: true
+  pages:
+  - 40
+  - 86
+  quote: maintain a leverage ratio of not higher than 3.9 times, which is calculated as total net debt divided by Adjusted EBITDA
+questions:
+- id: AMCOR_2023_10K:revenue:value
+  question: What was Amcor's total revenue in fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 14694000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 50
+- id: AMCOR_2023_10K:net_income:value
+  question: What was net income attributable to Amcor shareholders in FY2023?
+  kind: value
+  source: generated from gold values
+  answer: 1048000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 50
+- id: AMCOR_2023_10K:total_assets:value
+  question: What were Amcor's total assets at the end of fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 17003000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 52
+- id: AMCOR_2023_10K:cfo:value
+  question: How much cash did Amcor generate from operating activities in 2023?
+  kind: value
+  source: generated from gold values
+  answer: 1261000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 53
+- id: AMCOR_2023_10K:eps_diluted:value
+  question: What was Amcor's diluted EPS for fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 0.705
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 50
+- id: AMCOR_2023_10K:gross_margin:metric
+  question: What was Amcor's gross margin in FY2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.1854498434735266
+  unit: pct
+  inputs:
+  - revenue
+  - cost_of_revenue
+  pages:
+  - 50
+- id: AMCOR_2023_10K:current_ratio:metric
+  question: What was Amcor's current ratio at fiscal year-end 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 1.1858802502234138
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 52
+- id: AMCOR_2023_10K:effective_tax_rate:metric
+  question: What was Amcor's effective tax rate in 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.1542765787370104
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 50
+- id: AMCOR_2023_10K:capex_to_revenue:metric
+  question: What was Amcor's capex as a percentage of revenue in FY2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.03579692391452294
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 50
+  - 53
+- id: AMCOR_2023_10K:free_cash_flow:metric
+  question: What was Amcor's free cash flow in fiscal 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 735000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 53
+- id: AMCOR_2023_10K:revenue:growth
+  question: By how much did Amcor's revenue grow from 2022 to 2023?
+  kind: growth
+  source: generated from gold values
+  answer: 0.010313531353135313
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 50

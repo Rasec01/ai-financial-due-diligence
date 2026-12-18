@@ -1,0 +1,567 @@
+doc_id: PEPSICO_2022_10K
+split: dev
+source: FinanceBench pdfs/PEPSICO_2022_10K.pdf
+sha256: 7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Interest is shown only net ('Net interest expense and other'), so no interest_expense annotation.
+- Accounts payable is combined with other current liabilities, so no accounts_payable annotation.
+- Note indentures contain only negative covenants (limitation on liens); no financial maintenance covenants are disclosed.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 86392
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2021'
+  reported: 79474
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2022'
+  reported: 40576
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2021'
+  reported: 37075
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2022'
+  reported: 45816
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2021'
+  reported: 42399
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 34459
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2021'
+  reported: 31237
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: 11512
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2021'
+  reported: 11162
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: 10705
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2021'
+  reported: 9821
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 1727
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2021'
+  reported: 2142
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: 8910
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2021'
+  reported: 7618
+  scale: 1000000
+  page: 62
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: 6.45
+  scale: 1
+  page: 62
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2021'
+  reported: 5.51
+  scale: 1
+  page: 62
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: 6.42
+  scale: 1
+  page: 62
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2021'
+  reported: 5.49
+  scale: 1
+  page: 62
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 4954
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2021'
+  reported: 5596
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 10163
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2021'
+  reported: 8680
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 5222
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2021'
+  reported: 4347
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 21539
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 21783
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 24291
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2021'
+  reported: 22407
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 18202
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2021'
+  reported: 18381
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 92187
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 92377
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 26785
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 26220
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 35657
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2021'
+  reported: 36026
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 74914
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 76226
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 17273
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 16151
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 92187
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 92377
+  scale: 1000000
+  page: 66
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 2763
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2021'
+  reported: 2710
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 10811
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2021'
+  reported: 11616
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 5207
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2021'
+  reported: 4625
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: -2430
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2021'
+  reported: -3269
+  scale: 1000000
+  page: 64
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -8523
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2021'
+  reported: -10780
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2022'
+  reported: -465
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2021'
+  reported: -114
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: -607
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2021'
+  reported: -2547
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 5707
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2021'
+  reported: 8254
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 5100
+  scale: 1000000
+  page: 65
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2021'
+  reported: 5707
+  scale: 1000000
+  page: 65
+  status: verified
+covenants: []
+questions:
+- id: PEPSICO_2022_10K:revenue:value
+  question: What was PepsiCo's total revenue in fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 86392000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 62
+- id: PEPSICO_2022_10K:net_income:value
+  question: What was net income attributable to PepsiCo shareholders in FY2022?
+  kind: value
+  source: generated from gold values
+  answer: 8910000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 62
+- id: PEPSICO_2022_10K:total_assets:value
+  question: What were PepsiCo's total assets at the end of fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 92187000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 66
+- id: PEPSICO_2022_10K:cfo:value
+  question: How much cash did PepsiCo generate from operating activities in 2022?
+  kind: value
+  source: generated from gold values
+  answer: 10811000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 64
+- id: PEPSICO_2022_10K:eps_diluted:value
+  question: What was PepsiCo's diluted EPS for fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 6.42
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 62
+- id: PEPSICO_2022_10K:gross_margin:metric
+  question: What was PepsiCo's gross margin in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.5303268821187147
+  unit: pct
+  inputs:
+  - revenue
+  - cost_of_revenue
+  pages:
+  - 62
+- id: PEPSICO_2022_10K:current_ratio:metric
+  question: What was PepsiCo's current ratio at fiscal year-end 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.8041441105096135
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 66
+- id: PEPSICO_2022_10K:effective_tax_rate:metric
+  question: What was PepsiCo's effective tax rate in 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.16132648295189164
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 62
+- id: PEPSICO_2022_10K:capex_to_revenue:metric
+  question: What was PepsiCo's capex as a percentage of revenue in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.06027178442448375
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 62
+  - 64
+- id: PEPSICO_2022_10K:free_cash_flow:metric
+  question: What was PepsiCo's free cash flow in fiscal 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 5604000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 64
+- id: PEPSICO_2022_10K:revenue:growth
+  question: By how much did PepsiCo's revenue grow from 2021 to 2022?
+  kind: growth
+  source: generated from gold values
+  answer: 0.08704733623575006
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 62

@@ -1,0 +1,1536 @@
+{
+ "docs": {
+  "3M_2022_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 64,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 64,
+    "citation_ok": 64,
+    "gold": 64,
+    "extracted": 64
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 1,
+    "gold": 1
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "3M_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 34229000000,
+     "got": 34229000000.0,
+     "answer": "Revenue for 2022 was $34.23 billion."
+    },
+    {
+     "id": "3M_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": 5777000000,
+     "got": 5777000000.0,
+     "answer": "Net income for 2022 was $5.78 billion."
+    },
+    {
+     "id": "3M_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 46455000000,
+     "got": 46455000000.0,
+     "answer": "Total assets for 2022 was $46.45 billion."
+    },
+    {
+     "id": "3M_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 5591000000,
+     "got": 5591000000.0,
+     "answer": "Cfo for 2022 was $5.59 billion."
+    },
+    {
+     "id": "3M_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 10.18,
+     "got": 10.18,
+     "answer": "Eps diluted for 2022 was $10.18 per share."
+    },
+    {
+     "id": "3M_2022_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.4381372520377458,
+     "got": 0.4381372520377458,
+     "answer": "Gross margin for 2022 was 43.8%."
+    },
+    {
+     "id": "3M_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 1.5423711015436312,
+     "got": 1.5423711015436312,
+     "answer": "Current ratio for 2022 was 1.54x."
+    },
+    {
+     "id": "3M_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.09574468085106383,
+     "got": 0.09574468085106383,
+     "answer": "Effective tax rate for 2022 was 9.6%."
+    },
+    {
+     "id": "3M_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.0510970229921996,
+     "got": 0.0510970229921996,
+     "answer": "Capex to revenue for 2022 was 5.1%."
+    },
+    {
+     "id": "3M_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 3842000000,
+     "got": 3842000000.0,
+     "answer": "Free cash flow for 2022 was $3.84 billion."
+    },
+    {
+     "id": "3M_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": -0.03184839485221327,
+     "got": -0.03184839485221327,
+     "answer": "Revenue was $34.23 billion in 2022 against $35.35 billion in 2021, a change of -$1.13 billion (-3.2%)."
+    }
+   ],
+   "checks": {
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0
+   },
+   "failed_checks": []
+  },
+  "AES_2022_10K": {
+   "split": "test",
+   "extraction": {
+    "correct": 58,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 58,
+    "citation_ok": 58,
+    "gold": 58,
+    "extracted": 58
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 1,
+    "gold": 1
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "AES_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 12617000000,
+     "got": 12617000000.0,
+     "answer": "Revenue for 2022 was $12.62 billion."
+    },
+    {
+     "id": "AES_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": -546000000,
+     "got": -546000000.0,
+     "answer": "Net income for 2022 was -$546 million."
+    },
+    {
+     "id": "AES_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 38363000000,
+     "got": 38363000000.0,
+     "answer": "Total assets for 2022 was $38.36 billion."
+    },
+    {
+     "id": "AES_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 2715000000,
+     "got": 2715000000.0,
+     "answer": "Cfo for 2022 was $2.71 billion."
+    },
+    {
+     "id": "AES_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": -0.82,
+     "got": -0.82,
+     "answer": "Eps diluted for 2022 was $-0.82 per share."
+    },
+    {
+     "id": "AES_2022_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.20194975033684712,
+     "got": 0.20194975033684712,
+     "answer": "Gross margin for 2022 was 20.2%."
+    },
+    {
+     "id": "AES_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 1.1774765059312895,
+     "got": 1.1774765059312895,
+     "answer": "Current ratio for 2022 was 1.18x."
+    },
+    {
+     "id": "AES_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": -1.5680473372781065,
+     "got": -1.5680473372781065,
+     "answer": "Effective tax rate for 2022 was -156.8%."
+    },
+    {
+     "id": "AES_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.36070381231671556,
+     "got": 0.36070381231671556,
+     "answer": "Capex to revenue for 2022 was 36.1%."
+    },
+    {
+     "id": "AES_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": -1836000000,
+     "got": -1836000000.0,
+     "answer": "Free cash flow for 2022 was -$1.84 billion."
+    },
+    {
+     "id": "AES_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.13248361906471592,
+     "got": 0.13248361906471592,
+     "answer": "Revenue was $12.62 billion in 2022 against $11.14 billion in 2021, a change of $1.48 billion (+13.2%)."
+    }
+   ],
+   "checks": {
+    "pass": 8,
+    "fail": 0,
+    "skipped": 2
+   },
+   "failed_checks": []
+  },
+  "AMCOR_2023_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 66,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 66,
+    "citation_ok": 66,
+    "gold": 66,
+    "extracted": 66
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 1,
+    "gold": 1
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "AMCOR_2023_10K:revenue:value",
+     "status": "correct",
+     "expected": 14694000000,
+     "got": 14694000000.0,
+     "answer": "Revenue for 2023 was $14.69 billion."
+    },
+    {
+     "id": "AMCOR_2023_10K:net_income:value",
+     "status": "correct",
+     "expected": 1048000000,
+     "got": 1048000000.0,
+     "answer": "Net income for 2023 was $1.05 billion."
+    },
+    {
+     "id": "AMCOR_2023_10K:total_assets:value",
+     "status": "correct",
+     "expected": 17003000000,
+     "got": 17003000000.0,
+     "answer": "Total assets for 2023 was $17.00 billion."
+    },
+    {
+     "id": "AMCOR_2023_10K:cfo:value",
+     "status": "correct",
+     "expected": 1261000000,
+     "got": 1261000000.0,
+     "answer": "Cfo for 2023 was $1.26 billion."
+    },
+    {
+     "id": "AMCOR_2023_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 0.705,
+     "got": 0.705,
+     "answer": "Eps diluted for 2023 was $0.70 per share."
+    },
+    {
+     "id": "AMCOR_2023_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.1854498434735266,
+     "got": 0.1854498434735266,
+     "answer": "Gross margin for 2023 was 18.5%."
+    },
+    {
+     "id": "AMCOR_2023_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 1.1858802502234138,
+     "got": 1.1858802502234138,
+     "answer": "Current ratio for 2023 was 1.19x."
+    },
+    {
+     "id": "AMCOR_2023_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.1542765787370104,
+     "got": 0.1542765787370104,
+     "answer": "Effective tax rate for 2023 was 15.4%."
+    },
+    {
+     "id": "AMCOR_2023_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.03579692391452294,
+     "got": 0.03579692391452294,
+     "answer": "Capex to revenue for 2023 was 3.6%."
+    },
+    {
+     "id": "AMCOR_2023_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 735000000,
+     "got": 735000000.0,
+     "answer": "Free cash flow for 2023 was $735 million."
+    },
+    {
+     "id": "AMCOR_2023_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.010313531353135313,
+     "got": 0.010313531353135313,
+     "answer": "Revenue was $14.69 billion in 2023 against $14.54 billion in 2022, a change of $150 million (+1.0%)."
+    }
+   ],
+   "checks": {
+    "pass": 15,
+    "fail": 0,
+    "skipped": 0
+   },
+   "failed_checks": []
+  },
+  "AMD_2022_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 64,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 64,
+    "citation_ok": 64,
+    "gold": 64,
+    "extracted": 64
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 1,
+    "gold": 1
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "AMD_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 23601000000,
+     "got": 23601000000.0,
+     "answer": "Revenue for 2022 was $23.60 billion."
+    },
+    {
+     "id": "AMD_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": 1320000000,
+     "got": 1320000000.0,
+     "answer": "Net income for 2022 was $1.32 billion."
+    },
+    {
+     "id": "AMD_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 67580000000,
+     "got": 67580000000.0,
+     "answer": "Total assets for 2022 was $67.58 billion."
+    },
+    {
+     "id": "AMD_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 3565000000,
+     "got": 3565000000.0,
+     "answer": "Cfo for 2022 was $3.56 billion."
+    },
+    {
+     "id": "AMD_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 0.84,
+     "got": 0.84,
+     "answer": "Eps diluted for 2022 was $0.84 per share."
+    },
+    {
+     "id": "AMD_2022_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.4492606245498072,
+     "got": 0.4492606245498072,
+     "answer": "Gross margin for 2022 was 44.9%."
+    },
+    {
+     "id": "AMD_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 2.358140995446695,
+     "got": 2.358140995446695,
+     "answer": "Current ratio for 2022 was 2.36x."
+    },
+    {
+     "id": "AMD_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": -0.10304054054054054,
+     "got": -0.10304054054054054,
+     "answer": "Effective tax rate for 2022 was -10.3%."
+    },
+    {
+     "id": "AMD_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.019066988686920045,
+     "got": 0.019066988686920045,
+     "answer": "Capex to revenue for 2022 was 1.9%."
+    },
+    {
+     "id": "AMD_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 3115000000,
+     "got": 3115000000.0,
+     "answer": "Free cash flow for 2022 was $3.12 billion."
+    },
+    {
+     "id": "AMD_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.43610806863818913,
+     "got": 0.43610806863818913,
+     "answer": "Revenue was $23.60 billion in 2022 against $16.43 billion in 2021, a change of $7.17 billion (+43.6%)."
+    }
+   ],
+   "checks": {
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0
+   },
+   "failed_checks": []
+  },
+  "BESTBUY_2023_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 64,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 64,
+    "citation_ok": 64,
+    "gold": 64,
+    "extracted": 64
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 1,
+    "gold": 1
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "BESTBUY_2023_10K:revenue:value",
+     "status": "correct",
+     "expected": 46298000000,
+     "got": 46298000000.0,
+     "answer": "Revenue for 2023 was $46.30 billion."
+    },
+    {
+     "id": "BESTBUY_2023_10K:net_income:value",
+     "status": "correct",
+     "expected": 1419000000,
+     "got": 1419000000.0,
+     "answer": "Net income for 2023 was $1.42 billion."
+    },
+    {
+     "id": "BESTBUY_2023_10K:total_assets:value",
+     "status": "correct",
+     "expected": 15803000000,
+     "got": 15803000000.0,
+     "answer": "Total assets for 2023 was $15.80 billion."
+    },
+    {
+     "id": "BESTBUY_2023_10K:cfo:value",
+     "status": "correct",
+     "expected": 1824000000,
+     "got": 1824000000.0,
+     "answer": "Cfo for 2023 was $1.82 billion."
+    },
+    {
+     "id": "BESTBUY_2023_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 6.29,
+     "got": 6.29,
+     "answer": "Eps diluted for 2023 was $6.29 per share."
+    },
+    {
+     "id": "BESTBUY_2023_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.21409132143937104,
+     "got": 0.21409132143937104,
+     "answer": "Gross margin for 2023 was 21.4%."
+    },
+    {
+     "id": "BESTBUY_2023_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 0.9802873371199465,
+     "got": 0.9802873371199465,
+     "answer": "Current ratio for 2023 was 0.98x."
+    },
+    {
+     "id": "BESTBUY_2023_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.20693512304250558,
+     "got": 0.20693512304250558,
+     "answer": "Effective tax rate for 2023 was 20.7%."
+    },
+    {
+     "id": "BESTBUY_2023_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.020087260788802973,
+     "got": 0.020087260788802973,
+     "answer": "Capex to revenue for 2023 was 2.0%."
+    },
+    {
+     "id": "BESTBUY_2023_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 894000000,
+     "got": 894000000.0,
+     "answer": "Free cash flow for 2023 was $894 million."
+    },
+    {
+     "id": "BESTBUY_2023_10K:revenue:growth",
+     "status": "correct",
+     "expected": -0.10554278317652287,
+     "got": -0.10554278317652287,
+     "answer": "Revenue was $46.30 billion in 2023 against $51.76 billion in 2022, a change of -$5.46 billion (-10.6%)."
+    }
+   ],
+   "checks": {
+    "pass": 11,
+    "fail": 0,
+    "skipped": 2
+   },
+   "failed_checks": []
+  },
+  "BOEING_2022_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 64,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 64,
+    "citation_ok": 64,
+    "gold": 64,
+    "extracted": 64
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 2,
+    "gold": 2
+   },
+   "qa": {
+    "n": 10,
+    "correct": 10,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 10,
+    "citations_ok": 10,
+    "evidence_page_ok": 10
+   },
+   "qa_items": [
+    {
+     "id": "BOEING_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 66608000000,
+     "got": 66608000000.0,
+     "answer": "Revenue for 2022 was $66.61 billion."
+    },
+    {
+     "id": "BOEING_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": -4935000000,
+     "got": -4935000000.0,
+     "answer": "Net income for 2022 was -$4.93 billion."
+    },
+    {
+     "id": "BOEING_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 137100000000,
+     "got": 137100000000.0,
+     "answer": "Total assets for 2022 was $137.10 billion."
+    },
+    {
+     "id": "BOEING_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 3512000000,
+     "got": 3512000000.0,
+     "answer": "Cfo for 2022 was $3.51 billion."
+    },
+    {
+     "id": "BOEING_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": -8.3,
+     "got": -8.3,
+     "answer": "Eps diluted for 2022 was $-8.30 per share."
+    },
+    {
+     "id": "BOEING_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 1.2162195176120463,
+     "got": 1.2162195176120463,
+     "answer": "Current ratio for 2022 was 1.22x."
+    },
+    {
+     "id": "BOEING_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": -0.006172839506172839,
+     "got": -0.006172839506172839,
+     "answer": "Effective tax rate for 2022 was -0.6%."
+    },
+    {
+     "id": "BOEING_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.018346144607254384,
+     "got": 0.018346144607254384,
+     "answer": "Capex to revenue for 2022 was 1.8%."
+    },
+    {
+     "id": "BOEING_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 2290000000,
+     "got": 2290000000.0,
+     "answer": "Free cash flow for 2022 was $2.29 billion."
+    },
+    {
+     "id": "BOEING_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.06938958995600937,
+     "got": 0.06938958995600937,
+     "answer": "Revenue was $66.61 billion in 2022 against $62.29 billion in 2021, a change of $4.32 billion (+6.9%)."
+    }
+   ],
+   "checks": {
+    "pass": 10,
+    "fail": 0,
+    "skipped": 2
+   },
+   "failed_checks": []
+  },
+  "CVSHEALTH_2022_10K": {
+   "split": "test",
+   "extraction": {
+    "correct": 58,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 2,
+    "page_ok": 58,
+    "citation_ok": 58,
+    "gold": 58,
+    "extracted": 60
+   },
+   "extraction_errors": [
+    {
+     "type": "spurious",
+     "concept": "cost_of_revenue",
+     "period": "2022",
+     "extracted": 196892.0,
+     "label": "Cost of products sold"
+    },
+    {
+     "type": "spurious",
+     "concept": "cost_of_revenue",
+     "period": "2021",
+     "extracted": 175803.0,
+     "label": "Cost of products sold"
+    }
+   ],
+   "covenants": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 0,
+    "gold": 0
+   },
+   "qa": {
+    "n": 10,
+    "correct": 10,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 10,
+    "citations_ok": 10,
+    "evidence_page_ok": 10
+   },
+   "qa_items": [
+    {
+     "id": "CVSHEALTH_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 322467000000,
+     "got": 322467000000.0,
+     "answer": "Revenue for 2022 was $322.47 billion."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": 4149000000,
+     "got": 4149000000.0,
+     "answer": "Net income for 2022 was $4.15 billion."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 228275000000,
+     "got": 228275000000.0,
+     "answer": "Total assets for 2022 was $228.28 billion."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 16177000000,
+     "got": 16177000000.0,
+     "answer": "Cfo for 2022 was $16.18 billion."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 3.14,
+     "got": 3.14,
+     "answer": "Eps diluted for 2022 was $3.14 per share."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 0.9418664678214982,
+     "got": 0.9418664678214982,
+     "answer": "Current ratio for 2022 was 0.94x."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.2599502487562189,
+     "got": 0.2599502487562189,
+     "answer": "Effective tax rate for 2022 was 26.0%."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.008456679288113202,
+     "got": 0.008456679288113202,
+     "answer": "Capex to revenue for 2022 was 0.8%."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 13450000000,
+     "got": 13450000000.0,
+     "answer": "Free cash flow for 2022 was $13.45 billion."
+    },
+    {
+     "id": "CVSHEALTH_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.10391940050186402,
+     "got": 0.10391940050186402,
+     "answer": "Revenue was $322.47 billion in 2022 against $292.11 billion in 2021, a change of $30.36 billion (+10.4%)."
+    }
+   ],
+   "checks": {
+    "pass": 10,
+    "fail": 0,
+    "skipped": 2
+   },
+   "failed_checks": []
+  },
+  "JOHNSON_JOHNSON_2022_10K": {
+   "split": "test",
+   "extraction": {
+    "correct": 66,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 66,
+    "citation_ok": 66,
+    "gold": 66,
+    "extracted": 66
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 0,
+    "gold": 0
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 94943000000,
+     "got": 94943000000.0,
+     "answer": "Revenue for 2022 was $94.94 billion."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": 17941000000,
+     "got": 17941000000.0,
+     "answer": "Net income for 2022 was $17.94 billion."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 187378000000,
+     "got": 187378000000.0,
+     "answer": "Total assets for 2022 was $187.38 billion."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 21194000000,
+     "got": 21194000000.0,
+     "answer": "Cfo for 2022 was $21.19 billion."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 6.73,
+     "got": 6.73,
+     "answer": "Eps diluted for 2022 was $6.73 per share."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.6725508989604289,
+     "got": 0.6725508989604289,
+     "answer": "Gross margin for 2022 was 67.3%."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 0.9908963836421634,
+     "got": 0.9908963836421634,
+     "answer": "Current ratio for 2022 was 0.99x."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.17417721518987342,
+     "got": 0.17417721518987342,
+     "answer": "Effective tax rate for 2022 was 17.4%."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.04222533520112067,
+     "got": 0.04222533520112067,
+     "answer": "Capex to revenue for 2022 was 4.2%."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 17185000000,
+     "got": 17185000000.0,
+     "answer": "Free cash flow for 2022 was $17.18 billion."
+    },
+    {
+     "id": "JOHNSON_JOHNSON_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.012455345241268996,
+     "got": 0.012455345241268996,
+     "answer": "Revenue was $94.94 billion in 2022 against $93.78 billion in 2021, a change of $1.17 billion (+1.2%)."
+    }
+   ],
+   "checks": {
+    "pass": 15,
+    "fail": 0,
+    "skipped": 0
+   },
+   "failed_checks": []
+  },
+  "PEPSICO_2022_10K": {
+   "split": "dev",
+   "extraction": {
+    "correct": 62,
+    "wrong": 0,
+    "missed": 0,
+    "spurious": 0,
+    "page_ok": 62,
+    "citation_ok": 62,
+    "gold": 62,
+    "extracted": 62
+   },
+   "extraction_errors": [],
+   "covenants": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "compliance_ok": 0,
+    "gold": 0
+   },
+   "qa": {
+    "n": 11,
+    "correct": 11,
+    "wrong": 0,
+    "abstain": 0,
+    "verified": 11,
+    "citations_ok": 11,
+    "evidence_page_ok": 11
+   },
+   "qa_items": [
+    {
+     "id": "PEPSICO_2022_10K:revenue:value",
+     "status": "correct",
+     "expected": 86392000000,
+     "got": 86392000000.0,
+     "answer": "Revenue for 2022 was $86.39 billion."
+    },
+    {
+     "id": "PEPSICO_2022_10K:net_income:value",
+     "status": "correct",
+     "expected": 8910000000,
+     "got": 8910000000.0,
+     "answer": "Net income for 2022 was $8.91 billion."
+    },
+    {
+     "id": "PEPSICO_2022_10K:total_assets:value",
+     "status": "correct",
+     "expected": 92187000000,
+     "got": 92187000000.0,
+     "answer": "Total assets for 2022 was $92.19 billion."
+    },
+    {
+     "id": "PEPSICO_2022_10K:cfo:value",
+     "status": "correct",
+     "expected": 10811000000,
+     "got": 10811000000.0,
+     "answer": "Cfo for 2022 was $10.81 billion."
+    },
+    {
+     "id": "PEPSICO_2022_10K:eps_diluted:value",
+     "status": "correct",
+     "expected": 6.42,
+     "got": 6.42,
+     "answer": "Eps diluted for 2022 was $6.42 per share."
+    },
+    {
+     "id": "PEPSICO_2022_10K:gross_margin:metric",
+     "status": "correct",
+     "expected": 0.5303268821187147,
+     "got": 0.5303268821187147,
+     "answer": "Gross margin for 2022 was 53.0%."
+    },
+    {
+     "id": "PEPSICO_2022_10K:current_ratio:metric",
+     "status": "correct",
+     "expected": 0.8041441105096135,
+     "got": 0.8041441105096135,
+     "answer": "Current ratio for 2022 was 0.80x."
+    },
+    {
+     "id": "PEPSICO_2022_10K:effective_tax_rate:metric",
+     "status": "correct",
+     "expected": 0.16132648295189164,
+     "got": 0.16132648295189164,
+     "answer": "Effective tax rate for 2022 was 16.1%."
+    },
+    {
+     "id": "PEPSICO_2022_10K:capex_to_revenue:metric",
+     "status": "correct",
+     "expected": 0.06027178442448375,
+     "got": 0.06027178442448375,
+     "answer": "Capex to revenue for 2022 was 6.0%."
+    },
+    {
+     "id": "PEPSICO_2022_10K:free_cash_flow:metric",
+     "status": "correct",
+     "expected": 5604000000,
+     "got": 5604000000.0,
+     "answer": "Free cash flow for 2022 was $5.60 billion."
+    },
+    {
+     "id": "PEPSICO_2022_10K:revenue:growth",
+     "status": "correct",
+     "expected": 0.08704733623575006,
+     "got": 0.08704733623575006,
+     "answer": "Revenue was $86.39 billion in 2022 against $79.47 billion in 2021, a change of $6.92 billion (+8.7%)."
+    }
+   ],
+   "checks": {
+    "pass": 13,
+    "fail": 0,
+    "skipped": 2
+   },
+   "failed_checks": []
+  }
+ },
+ "splits": {
+  "dev": {
+   "filings": 6,
+   "gold_values": 384,
+   "precision": 1.0,
+   "recall": 1.0,
+   "wrong_values": 0,
+   "spurious": 0,
+   "page_accuracy": 1.0,
+   "citations_verified": 1.0,
+   "qa_n": 65,
+   "qa_correct": 65,
+   "qa_wrong": 0,
+   "qa_abstain": 0,
+   "qa_verified": 65,
+   "cov_tp": 6,
+   "cov_fp": 0,
+   "cov_fn": 0,
+   "cov_compliance_ok": 6,
+   "checks_pass": 74,
+   "checks_fail": 0,
+   "checks_skipped": 6
+  },
+  "test": {
+   "filings": 3,
+   "gold_values": 182,
+   "precision": 0.9891304347826086,
+   "recall": 1.0,
+   "wrong_values": 0,
+   "spurious": 2,
+   "page_accuracy": 1.0,
+   "citations_verified": 1.0,
+   "qa_n": 32,
+   "qa_correct": 32,
+   "qa_wrong": 0,
+   "qa_abstain": 0,
+   "qa_verified": 32,
+   "cov_tp": 1,
+   "cov_fp": 0,
+   "cov_fn": 0,
+   "cov_compliance_ok": 1,
+   "checks_pass": 33,
+   "checks_fail": 0,
+   "checks_skipped": 4
+  }
+ },
+ "test_first_run": "TOTAL test P=1.000 R=0.560 page_ok=102/102 cit_ok=102/102",
+ "financebench": {
+  "n": 38,
+  "page_hit": 23,
+  "numeric": 9,
+  "numeric_match": 7,
+  "items": [
+   {
+    "id": "financebench_id_00499",
+    "question": "Is 3M a capital-intensive business based on FY2022 data?",
+    "gold": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "In March 2022, 3M completed the sale of its floor products business in Western Europe, formerly part of the Consumer business, for immaterial proceeds that approximated the",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01226",
+    "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PF",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "amounts) Industrial Margin and Electronics Margin Company Margin Before Taxes Taxes Tax Rate to 3M Share change",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01865",
+    "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+    "gold": "The consumer segment shrunk by 0.9% organically.",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "counterfeiting, and other illegal or fraudulent activities involving 3M's products. Furthermore, COVID-19 has impacted and may further impact the broader economies of",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01319",
+    "question": "What is the quantity of restructuring costs directly outlined in AES Corporation's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "gold": "0",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "the adjustment for costs directly associated with a major restructuring program, including, but not limited to, workforce reduction efforts,",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00540",
+    "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+    "gold": "AES has converted inventory 9.5 times in FY 2022.",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Inventory turnover for 2022 was 12.14x.",
+    "numeric_match": false,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_10420",
+    "question": "Based on the information provided primarily in the statement of financial position and the statement of income, what is AES's FY2022 return on assets (ROA)? ROA is defined as: FY2022 net income / (average total assets between FY2021 and FY2022). Round your answer to two decimal places.",
+    "gold": "-0.02",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Return on assets went from -1.2% in 2021 to -1.4% in 2022, a change of -0.2 percentage points.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00799",
+    "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+    "gold": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "and annual financial period. The covenants require the Company to maintain a leverage ratio of not higher than 3.9 times, which is calculated as",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01079",
+    "question": "What are major acquisitions that AMCOR has done in FY2023, FY2022 and FY2021?",
+    "gold": "Amcor completed these acquisitions during FY2023:\n-100% equity interest of a flexibles manufacturing company in the Czech Republic\n- 100% equity interest in a medical device packaging manufacturing si",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "($ in millions) Segment 2023 2022 2021",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01148",
+    "question": "What industry does AMCOR primarily operate in?",
+    "gold": "Amcor is a global leader in packaging production for various use cases.",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "We operate in highly competitive geographies and end use areas, each with varying barriers to entry, industry structures, and competitive",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00684",
+    "question": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "gold": "No. For AMCOR there has been a slight decline in gross margins by 0.8%.",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Gross margin went from 19.4% in 2022 to 18.5% in 2023, a change of -0.8 percentage points.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00222",
+    "question": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+    "gold": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities).",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Quick ratio for 2022 was 1.77x.",
+    "numeric_match": false,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00995",
+    "question": "What are the major products and services that AMD sells as of FY22?",
+    "gold": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data ",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "DPUs. Our P4 programmable AMD Pensando DPUs are designed to help offload data center infrastructure services from the CPU, and coupled with our",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01198",
+    "question": "What drove revenue change as of the FY22 for AMD?",
+    "gold": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "remediation efforts cannot be predicted with certainty and these costs may change. The Company believes that any amount in addition to what has already",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00917",
+    "question": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold": "The decrease in AMD's operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "Gross margin as a percentage of net revenue was 45% in 2022 compared to 48% in 2021. The decrease in gross margin was primarily due to amortization of",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01279",
+    "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?",
+    "gold": "In 2022, AMD brought in the most cashflow from Operations",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "Our operating, investing and financing cash flow activities for 2022 and 2021 were as follows:",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00563",
+    "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+    "gold": "Data Center",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "increase in Data Center segment revenue primarily due to higher sales of our EPYC\u2122 server processors, a 21% increase in Gaming segment revenue",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00757",
+    "question": "Did AMD report customer concentration in FY22?",
+    "gold": "Yes, one customer accounted for 16% of consolidated net revenue",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "Exhibit 10.1 to AMD\u2019s Current Report on Form 8-K dated June 7, 2013, is hereby incorporated by reference.",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00685",
+    "question": "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+    "gold": "Yes, the margins have been consistent, there has been a minor decline of 1.1% in gross margins between FY2022 and FY2023.",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Gross margin went from 22.5% in 2022 to 21.4% in 2023, a change of -1.1 percentage points.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01077",
+    "question": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+    "gold": "Best Buy closed two acquisitions, both these companies were already partially owned by Best Buy, but Best Buy acquired all outstanding shares of these two companies during FY 2022: (1) Current Health ",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "*10.31 Form of Best Buy Co., Inc. Long-Term Incentive Program Award Agreement (2021) \u2013 Restricted Shares 10-K 10.32 3/18/2022",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01275",
+    "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2023?",
+    "gold": "Best Buy generated the most cash flow from operating activities in FY 2023 ($1.8 bn)",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "The decrease in cash used in investing activities in fiscal 2023 was primarily driven by the acquisitions of Current Health and Yardbird in fiscal 2022 and a",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00517",
+    "question": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+    "gold": "Yes. Boeing has product and service categories that represent more than 20% of Boeing's revenue for FY2022. These categories are Commercial Airplanes which comprises 39% of total revenue, Defence whic",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "The Consolidated Appropriations Act, 2023, enacted in December 2022, provided fiscal year 2023 (FY23) appropriations for government",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01091",
+    "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "gold": "Yes. Multiple lawsuits have been filed against Boeing resulting from a 2018 Lion Air crash and a 2019 Ethiopian Airlines crash.",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "As of December 31, 2022 and 2021, Boeing\u2019s total workforce was approximately 156,000 and 142,000 with 13% and 12% located outside of the",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00678",
+    "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "gold": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in ",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "combined gross margins for our profitable long-term contracts had been estimated to be higher or lower by 1% during 2022, it would have",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01290",
+    "question": "Who are the primary customers of Boeing as of FY2022?",
+    "gold": "Boeing's primary customers as of FY2022 are a limited number of commercial airlines and the US government. The US government accounted for 40% of Boeing's total revenues in FY2022.",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "The Consolidated Appropriations Act, 2023, enacted in December 2022, provided fiscal year 2023 (FY23) appropriations for government",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00464",
+    "question": "Is Boeing's business subject to cyclicality?",
+    "gold": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "We conduct a significant portion of our business pursuant to U.S. government contracts, which are subject to unique risks.",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00494",
+    "question": "What production rate changes is Boeing forecasting for FY2023?",
+    "gold": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "The Consolidated Appropriations Act, 2023, enacted in December 2022, provided fiscal year 2023 (FY23) appropriations for government",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00585",
+    "question": "How does Boeing's effective tax rate in FY2022 compare to FY2021?",
+    "gold": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Effective tax rate went from 14.8% in 2021 to -0.6% in 2022, a change of -15.4 percentage points.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00790",
+    "question": "Is CVS Health a capital-intensive business based on FY2022 data?",
+    "gold": "Yes, CVS Health requires an extensive asset base to operate, which is evident from its ROA of only 1.82% in 2022 and 3.39% in 2021, though it should be noted that a significant portion of this asset b",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "Tilak Mandadi, age 59, Executive Vice President and Chief Data, Digital and Technology Officer of CVS Health Corporation since July 2022; Chief Strategy",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01107",
+    "question": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+    "gold": "Yes, CVS Health has been involved in multiple ongoing legal battles. Some notable legal dispute areas for CVS are: (1) usual and customary pricing litigation: where it's claimed that CVS\u00e2\u0080\u0099s retail ph",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "impairment losses recognized on indefinite-lived intangible assets in any of the years ended December 31, 2022, 2021 or 2020.",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01244",
+    "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+    "gold": "Yes, CVS paid a $ 0.55 dividend per share every quarter in FY2022",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "increase in the quarterly cash dividend to $0.605 per share effective in 2023. CVS Health Corporation has paid cash dividends every quarter since becoming a",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00956",
+    "question": "Are JnJ's FY2022 financials that of a high growth company?",
+    "gold": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "In 2022, sales by companies in Europe experienced a decline of 0.6% as compared to the prior year, which included operational growth of 11.0% and a",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00669",
+    "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "gold": "For FY22, JnJ had changes in gross margin due to: One-time COVID-19 vaccine manufacturing exit related costs, Currency impacts in the Pharmaceutical segment, Commodity inflation in the MedTech and Con",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "Company then filed a motion for partial judgment on the pleadings in December 2020, which was denied. In March 2022, the New Mexico court denied the",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00711",
+    "question": "Roughly how many times has JnJ sold its inventory in FY2022? Calculate inventory turnover ratio for FY2022; if conventional inventory management is not meaningful for the company then state that and explain why.",
+    "gold": "JnJ sold its inventory 2.7 times in FY2022.",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Inventory turnover for 2022 was 2.72x.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01009",
+    "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+    "gold": "As of FY2022, Pepsico primarily operates in the following geographies: North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia, New Zealand and China.",
+    "page_hit": true,
+    "method": "extractive",
+    "answer": "(c) Primarily reflects strong revenue performance across much of our portfolio in 2022. See Note 14 to our consolidated financial statements for further information.",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_00735",
+    "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+    "gold": "No, Pepsico is not involved in material legal battles.",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "As of December 31, 2022, the total gross amount of reserves for income taxes, reported in other liabilities, was $1.9 billion. We",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_01328",
+    "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+    "gold": "Pepsico's restructuring costs in FY2022 amounted to $411 million .",
+    "page_hit": false,
+    "method": "extractive",
+    "answer": "2022 restructuring charges 243 33 135 411",
+    "numeric_match": null,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_03620",
+    "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+    "gold": "$9068.00",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Ebitda less capex for 2022 was $9.07 billion.",
+    "numeric_match": true,
+    "verified": true
+   },
+   {
+    "id": "financebench_id_04481",
+    "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+    "gold": "16.5%",
+    "page_hit": true,
+    "method": "structured",
+    "answer": "Ebitda margin for 2022 was 16.5%.",
+    "numeric_match": true,
+    "verified": true
+   }
+  ]
+ },
+ "hallucination": {
+  "genuine_flagged": 0,
+  "genuine_n": 45,
+  "false_positive_rate": 0.0,
+  "detected": 173,
+  "corrupted_n": 178,
+  "recall": 0.9719101123595506,
+  "precision": 1.0,
+  "by_kind": {
+   "number": {
+    "detected": 43,
+    "n": 45,
+    "rate": 0.9555555555555556
+   },
+   "year": {
+    "detected": 40,
+    "n": 43,
+    "rate": 0.9302325581395349
+   },
+   "citation": {
+    "detected": 45,
+    "n": 45,
+    "rate": 1.0
+   },
+   "quote": {
+    "detected": 45,
+    "n": 45,
+    "rate": 1.0
+   }
+  }
+ },
+ "contradictions": {
+  "real_contradictions_flagged": 0,
+  "tied_claims": 17,
+  "by_kind": {
+   "amount, small (10-15%)": {
+    "detected": 15,
+    "n": 16,
+    "rate": 0.9375
+   },
+   "amount, large (40-50%)": {
+    "detected": 8,
+    "n": 16,
+    "rate": 0.5
+   },
+   "percent": {
+    "detected": 9,
+    "n": 10,
+    "rate": 0.9
+   },
+   "direction": {
+    "detected": 16,
+    "n": 16,
+    "rate": 1.0
+   }
+  },
+  "detected": 48,
+  "injected": 58,
+  "recall": 0.8275862068965517
+ },
+ "seconds": 325.1
+}

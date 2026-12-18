@@ -1,0 +1,528 @@
+doc_id: CVSHEALTH_2022_10K
+split: test
+source: FinanceBench pdfs/CVSHEALTH_2022_10K.pdf
+sha256: 183c196a41793cd50002ff6b88f8c6d32e4fcb1117ab490a732414e1208cda8f
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Direct-method cash-flow statement; D&A appears in the reconciliation on the following page.
+- Costs are split (cost of products sold, benefit costs, operating expenses) with no cost-of-revenue or SG&A line.
+- EPS annotated from the net income attributable lines.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 322467
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2021'
+  reported: 292111
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: 7746
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2021'
+  reported: 13193
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 2287
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2021'
+  reported: 2503
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: 5628
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2021'
+  reported: 10420
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 1463
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2021'
+  reported: 2522
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: 4149
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2021'
+  reported: 7910
+  scale: 1000000
+  page: 108
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: 3.16
+  scale: 1
+  page: 108
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2021'
+  reported: 6.0
+  scale: 1
+  page: 108
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: 3.14
+  scale: 1
+  page: 108
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2021'
+  reported: 5.95
+  scale: 1
+  page: 108
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 12945
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2021'
+  reported: 9408
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 27276
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2021'
+  reported: 24431
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 19090
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2021'
+  reported: 17760
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 65682
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 60008
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 12873
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2021'
+  reported: 12896
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 78150
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2021'
+  reported: 79121
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 228275
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 232999
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 14838
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2021'
+  reported: 12544
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 69736
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 67807
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 50476
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2021'
+  reported: 51971
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 156960
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 157618
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 71315
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 75381
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 228275
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 232999
+  scale: 1000000
+  page: 110
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 16177
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2021'
+  reported: 18265
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 2727
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2021'
+  reported: 2520
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: -5047
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2021'
+  reported: -5261
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -10516
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2021'
+  reported: -11356
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: 614
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2021'
+  reported: 1648
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 12691
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2021'
+  reported: 11043
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 13305
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2021'
+  reported: 12691
+  scale: 1000000
+  page: 111
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 4247
+  scale: 1000000
+  page: 112
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2021'
+  reported: 4512
+  scale: 1000000
+  page: 112
+  status: verified
+covenants: []
+questions:
+- id: CVSHEALTH_2022_10K:revenue:value
+  question: What was CVS Health's total revenue in fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 322467000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 108
+- id: CVSHEALTH_2022_10K:net_income:value
+  question: What was net income attributable to CVS Health shareholders in FY2022?
+  kind: value
+  source: generated from gold values
+  answer: 4149000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 108
+- id: CVSHEALTH_2022_10K:total_assets:value
+  question: What were CVS Health's total assets at the end of fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 228275000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 110
+- id: CVSHEALTH_2022_10K:cfo:value
+  question: How much cash did CVS Health generate from operating activities in 2022?
+  kind: value
+  source: generated from gold values
+  answer: 16177000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 111
+- id: CVSHEALTH_2022_10K:eps_diluted:value
+  question: What was CVS Health's diluted EPS for fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 3.14
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 108
+- id: CVSHEALTH_2022_10K:current_ratio:metric
+  question: What was CVS Health's current ratio at fiscal year-end 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.9418664678214982
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 110
+- id: CVSHEALTH_2022_10K:effective_tax_rate:metric
+  question: What was CVS Health's effective tax rate in 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.2599502487562189
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 108
+- id: CVSHEALTH_2022_10K:capex_to_revenue:metric
+  question: What was CVS Health's capex as a percentage of revenue in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.008456679288113202
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 108
+  - 111
+- id: CVSHEALTH_2022_10K:free_cash_flow:metric
+  question: What was CVS Health's free cash flow in fiscal 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 13450000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 111
+- id: CVSHEALTH_2022_10K:revenue:growth
+  question: By how much did CVS Health's revenue grow from 2021 to 2022?
+  kind: growth
+  source: generated from gold values
+  answer: 0.10391940050186402
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 108

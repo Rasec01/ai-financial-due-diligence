@@ -1,0 +1,588 @@
+doc_id: AMD_2022_10K
+split: dev
+source: FinanceBench pdfs/AMD_2022_10K.pdf
+sha256: a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Balance sheet prints no total liabilities line.
+- Cash-flow statement has no exchange-rate line.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 23601
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2021'
+  reported: 16434
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2022'
+  reported: 12998
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2021'
+  reported: 8505
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2022'
+  reported: 10603
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2021'
+  reported: 7929
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 2336
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2021'
+  reported: 1448
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: rnd
+  statement: income_statement
+  period: '2022'
+  reported: 5005
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: rnd
+  statement: income_statement
+  period: '2021'
+  reported: 2845
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: 1264
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2021'
+  reported: 3648
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 88
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2021'
+  reported: 34
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: 1184
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2021'
+  reported: 3669
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: -122
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2021'
+  reported: 513
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: 1320
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2021'
+  reported: 3162
+  scale: 1000000
+  page: 54
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: 0.85
+  scale: 1
+  page: 54
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2021'
+  reported: 2.61
+  scale: 1
+  page: 54
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: 0.84
+  scale: 1
+  page: 54
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2021'
+  reported: 2.57
+  scale: 1
+  page: 54
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 4835
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2021'
+  reported: 2535
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 4126
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2021'
+  reported: 2706
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 3771
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2021'
+  reported: 1955
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 15019
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 8583
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 1513
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2021'
+  reported: 702
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 24177
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2021'
+  reported: 289
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 67580
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 12419
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 2493
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2021'
+  reported: 1321
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 6369
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 4240
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 2467
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2021'
+  reported: 1
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 54750
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 7497
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 67580
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 12419
+  scale: 1000000
+  page: 56
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 4174
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2021'
+  reported: 407
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 3565
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2021'
+  reported: 3521
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 450
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2021'
+  reported: 301
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: 1999
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2021'
+  reported: -686
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -3264
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2021'
+  reported: -1895
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: 2300
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2021'
+  reported: 940
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 2535
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2021'
+  reported: 1595
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 4835
+  scale: 1000000
+  page: 58
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2021'
+  reported: 2535
+  scale: 1000000
+  page: 58
+  status: verified
+covenants:
+- metric: interest_coverage
+  direction: min
+  threshold: null
+  facility: Revolving Credit Agreement
+  in_compliance_stated: null
+  pages:
+  - 36
+  quote: requires us to maintain a minimum consolidated interest coverage ratio at the end of each fiscal quarter
+questions:
+- id: AMD_2022_10K:revenue:value
+  question: What was AMD's total revenue in fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 23601000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 54
+- id: AMD_2022_10K:net_income:value
+  question: What was net income attributable to AMD shareholders in FY2022?
+  kind: value
+  source: generated from gold values
+  answer: 1320000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 54
+- id: AMD_2022_10K:total_assets:value
+  question: What were AMD's total assets at the end of fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 67580000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 56
+- id: AMD_2022_10K:cfo:value
+  question: How much cash did AMD generate from operating activities in 2022?
+  kind: value
+  source: generated from gold values
+  answer: 3565000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 58
+- id: AMD_2022_10K:eps_diluted:value
+  question: What was AMD's diluted EPS for fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 0.84
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 54
+- id: AMD_2022_10K:gross_margin:metric
+  question: What was AMD's gross margin in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.4492606245498072
+  unit: pct
+  inputs:
+  - revenue
+  - cost_of_revenue
+  pages:
+  - 54
+- id: AMD_2022_10K:current_ratio:metric
+  question: What was AMD's current ratio at fiscal year-end 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 2.358140995446695
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 56
+- id: AMD_2022_10K:effective_tax_rate:metric
+  question: What was AMD's effective tax rate in 2022?
+  kind: metric
+  source: generated from gold values
+  answer: -0.10304054054054054
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 54
+- id: AMD_2022_10K:capex_to_revenue:metric
+  question: What was AMD's capex as a percentage of revenue in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.019066988686920045
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 54
+  - 58
+- id: AMD_2022_10K:free_cash_flow:metric
+  question: What was AMD's free cash flow in fiscal 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 3115000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 58
+- id: AMD_2022_10K:revenue:growth
+  question: By how much did AMD's revenue grow from 2021 to 2022?
+  kind: growth
+  source: generated from gold values
+  answer: 0.43610806863818913
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 54

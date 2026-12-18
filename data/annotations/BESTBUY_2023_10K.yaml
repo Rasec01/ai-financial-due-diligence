@@ -1,0 +1,588 @@
+doc_id: BESTBUY_2023_10K
+split: dev
+source: FinanceBench pdfs/BESTBUY_2023_10K.pdf
+sha256: 7ca465d31a08be29e8c08d756644d33d818c7254a1215720f265227005cda696
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-18'
+notes:
+- Fiscal years end in late January/early February; FY2023 ended 28 January 2023.
+- No total liabilities line.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2023'
+  reported: 46298
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 51761
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2023'
+  reported: 36386
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2022'
+  reported: 40121
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2023'
+  reported: 9912
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: gross_profit
+  statement: income_statement
+  period: '2022'
+  reported: 11640
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2023'
+  reported: 7970
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 8635
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2023'
+  reported: 1795
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: operating_income
+  statement: income_statement
+  period: '2022'
+  reported: 3039
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2023'
+  reported: 35
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 25
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2023'
+  reported: 1788
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: 3024
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2023'
+  reported: 370
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 574
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2023'
+  reported: 1419
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: 2454
+  scale: 1000000
+  page: 40
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2023'
+  reported: 6.31
+  scale: 1
+  page: 40
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: 9.94
+  scale: 1
+  page: 40
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2023'
+  reported: 6.29
+  scale: 1
+  page: 40
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: 9.84
+  scale: 1
+  page: 40
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2023'
+  reported: 1874
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 2936
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2023'
+  reported: 1141
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 1042
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2023'
+  reported: 5140
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 5965
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2023'
+  reported: 8802
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 10539
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2023'
+  reported: 2352
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 2250
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2023'
+  reported: 1383
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 1384
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2023'
+  reported: 15803
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 17504
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2023'
+  reported: 5687
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 6803
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2023'
+  reported: 8979
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 10674
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2023'
+  reported: 1160
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: long_term_debt
+  statement: balance_sheet
+  period: '2022'
+  reported: 1216
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2023'
+  reported: 2795
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 3020
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2023'
+  reported: 15803
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 17504
+  scale: 1000000
+  page: 39
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2023'
+  reported: 918
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 869
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2023'
+  reported: 1824
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 3252
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2023'
+  reported: 930
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 737
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2023'
+  reported: -962
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: -1372
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2023'
+  reported: -1806
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: -4297
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2023'
+  reported: -8
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2022'
+  reported: -3
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2023'
+  reported: -952
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: -2420
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2023'
+  reported: 3205
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 5625
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2023'
+  reported: 2253
+  scale: 1000000
+  page: 42
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 3205
+  scale: 1000000
+  page: 42
+  status: verified
+covenants:
+- metric: leverage_ratio
+  direction: max
+  threshold: null
+  facility: Five Year Facility Agreement
+  in_compliance_stated: null
+  pages:
+  - 56
+  quote: contains covenants that require us to maintain a maximum cash flow leverage ratio
+questions:
+- id: BESTBUY_2023_10K:revenue:value
+  question: What was Best Buy's total revenue in fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 46298000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 40
+- id: BESTBUY_2023_10K:net_income:value
+  question: What was net income attributable to Best Buy shareholders in FY2023?
+  kind: value
+  source: generated from gold values
+  answer: 1419000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 40
+- id: BESTBUY_2023_10K:total_assets:value
+  question: What were Best Buy's total assets at the end of fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 15803000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 39
+- id: BESTBUY_2023_10K:cfo:value
+  question: How much cash did Best Buy generate from operating activities in 2023?
+  kind: value
+  source: generated from gold values
+  answer: 1824000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 42
+- id: BESTBUY_2023_10K:eps_diluted:value
+  question: What was Best Buy's diluted EPS for fiscal 2023?
+  kind: value
+  source: generated from gold values
+  answer: 6.29
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 40
+- id: BESTBUY_2023_10K:gross_margin:metric
+  question: What was Best Buy's gross margin in FY2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.21409132143937104
+  unit: pct
+  inputs:
+  - revenue
+  - cost_of_revenue
+  pages:
+  - 40
+- id: BESTBUY_2023_10K:current_ratio:metric
+  question: What was Best Buy's current ratio at fiscal year-end 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.9802873371199465
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 39
+- id: BESTBUY_2023_10K:effective_tax_rate:metric
+  question: What was Best Buy's effective tax rate in 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.20693512304250558
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 40
+- id: BESTBUY_2023_10K:capex_to_revenue:metric
+  question: What was Best Buy's capex as a percentage of revenue in FY2023?
+  kind: metric
+  source: generated from gold values
+  answer: 0.020087260788802973
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 40
+  - 42
+- id: BESTBUY_2023_10K:free_cash_flow:metric
+  question: What was Best Buy's free cash flow in fiscal 2023?
+  kind: metric
+  source: generated from gold values
+  answer: 894000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 42
+- id: BESTBUY_2023_10K:revenue:growth
+  question: By how much did Best Buy's revenue grow from 2022 to 2023?
+  kind: growth
+  source: generated from gold values
+  answer: -0.10554278317652287
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 40

@@ -1,0 +1,550 @@
+doc_id: AES_2022_10K
+split: test
+source: FinanceBench pdfs/AES_2022_10K.pdf
+sha256: 9c5de2227534c4d6bf3d805f635bad5d82eddf8e4183a85a3d1311b48b50291d
+annotation:
+  annotator: Claude (AI assistant), read from poppler pdftotext -layout; independent of the fdd parser
+  guidelines: ANNOTATION_GUIDELINES.md v1.0
+  date: '2026-12-01'
+  reviewed_by: César González
+  reviewed_on: '2026-12-17'
+notes:
+- '''Operating margin'' (revenue less cost of sales) is not labelled gross profit, so no gross_profit annotation.'
+- No operating income line.
+- Debt is split into recourse and non-recourse lines with no long-term debt total.
+- No total liabilities line; redeemable stock of subsidiaries sits between liabilities and equity.
+- EPS annotated from the net income attributable lines, not continuing operations.
+- Cash roll-forward includes 22 and 55 of held-for-sale cash movements.
+values:
+- concept: revenue
+  statement: income_statement
+  period: '2022'
+  reported: 12617
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: revenue
+  statement: income_statement
+  period: '2021'
+  reported: 11141
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2022'
+  reported: 10069
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: cost_of_revenue
+  statement: income_statement
+  period: '2021'
+  reported: 8430
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2022'
+  reported: 207
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: sga
+  statement: income_statement
+  period: '2021'
+  reported: 166
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2022'
+  reported: 1117
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: interest_expense
+  statement: income_statement
+  period: '2021'
+  reported: 911
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2022'
+  reported: -169
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: pretax_income
+  statement: income_statement
+  period: '2021'
+  reported: -1064
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2022'
+  reported: 265
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: income_tax
+  statement: income_statement
+  period: '2021'
+  reported: -133
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2022'
+  reported: -546
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: net_income
+  statement: income_statement
+  period: '2021'
+  reported: -409
+  scale: 1000000
+  page: 132
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2022'
+  reported: -0.82
+  scale: 1
+  page: 132
+  status: verified
+- concept: eps_basic
+  statement: income_statement
+  period: '2021'
+  reported: -0.61
+  scale: 1
+  page: 132
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2022'
+  reported: -0.82
+  scale: 1
+  page: 132
+  status: verified
+- concept: eps_diluted
+  statement: income_statement
+  period: '2021'
+  reported: -0.61
+  scale: 1
+  page: 132
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2022'
+  reported: 1374
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: cash
+  statement: balance_sheet
+  period: '2021'
+  reported: 943
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2022'
+  reported: 1799
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: receivables
+  statement: balance_sheet
+  period: '2021'
+  reported: 1418
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2022'
+  reported: 1055
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: inventories
+  statement: balance_sheet
+  period: '2021'
+  reported: 604
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 7643
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_current_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 5356
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2022'
+  reported: 23039
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: ppe_net
+  statement: balance_sheet
+  period: '2021'
+  reported: 19906
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2022'
+  reported: 362
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: goodwill
+  statement: balance_sheet
+  period: '2021'
+  reported: 1177
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2022'
+  reported: 38363
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_assets
+  statement: balance_sheet
+  period: '2021'
+  reported: 32963
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2022'
+  reported: 1730
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: accounts_payable
+  statement: balance_sheet
+  period: '2021'
+  reported: 1153
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2022'
+  reported: 6491
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_current_liabilities
+  statement: balance_sheet
+  period: '2021'
+  reported: 4732
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 4504
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 4567
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2022'
+  reported: 38363
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: total_liabilities_and_equity
+  statement: balance_sheet
+  period: '2021'
+  reported: 32963
+  scale: 1000000
+  page: 130
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2022'
+  reported: 1053
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: depreciation_amortization
+  statement: cash_flow
+  period: '2021'
+  reported: 1056
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2022'
+  reported: 2715
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cfo
+  statement: cash_flow
+  period: '2021'
+  reported: 1902
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2022'
+  reported: 4551
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: capex
+  statement: cash_flow
+  period: '2021'
+  reported: 2116
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2022'
+  reported: -5836
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cfi
+  statement: cash_flow
+  period: '2021'
+  reported: -3051
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2022'
+  reported: 3758
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cff
+  statement: cash_flow
+  period: '2021'
+  reported: 797
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2022'
+  reported: -56
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: fx_effect
+  statement: cash_flow
+  period: '2021'
+  reported: -46
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2022'
+  reported: 603
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: net_change_cash
+  statement: cash_flow
+  period: '2021'
+  reported: -343
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2022'
+  reported: 1484
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cash_begin
+  statement: cash_flow
+  period: '2021'
+  reported: 1827
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2022'
+  reported: 2087
+  scale: 1000000
+  page: 135
+  status: verified
+- concept: cash_end
+  statement: cash_flow
+  period: '2021'
+  reported: 1484
+  scale: 1000000
+  page: 135
+  status: verified
+covenants:
+- metric: debt_to_cash_flow
+  direction: max
+  threshold: 5.75
+  facility: revolving credit facility
+  in_compliance_stated: null
+  pages:
+  - 167
+  quote: requiring the Company to maintain a maximum ratio of recourse debt to adjusted operating cash flow of 5.75 times
+questions:
+- id: AES_2022_10K:revenue:value
+  question: What was AES's total revenue in fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 12617000000
+  unit: USD
+  inputs:
+  - revenue
+  pages:
+  - 132
+- id: AES_2022_10K:net_income:value
+  question: What was net income attributable to AES shareholders in FY2022?
+  kind: value
+  source: generated from gold values
+  answer: -546000000
+  unit: USD
+  inputs:
+  - net_income
+  pages:
+  - 132
+- id: AES_2022_10K:total_assets:value
+  question: What were AES's total assets at the end of fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: 38363000000
+  unit: USD
+  inputs:
+  - total_assets
+  pages:
+  - 130
+- id: AES_2022_10K:cfo:value
+  question: How much cash did AES generate from operating activities in 2022?
+  kind: value
+  source: generated from gold values
+  answer: 2715000000
+  unit: USD
+  inputs:
+  - cfo
+  pages:
+  - 135
+- id: AES_2022_10K:eps_diluted:value
+  question: What was AES's diluted EPS for fiscal 2022?
+  kind: value
+  source: generated from gold values
+  answer: -0.82
+  unit: USD/share
+  inputs:
+  - eps_diluted
+  pages:
+  - 132
+- id: AES_2022_10K:gross_margin:metric
+  question: What was AES's gross margin in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.20194975033684712
+  unit: pct
+  inputs:
+  - revenue
+  - cost_of_revenue
+  pages:
+  - 132
+- id: AES_2022_10K:current_ratio:metric
+  question: What was AES's current ratio at fiscal year-end 2022?
+  kind: metric
+  source: generated from gold values
+  answer: 1.1774765059312895
+  unit: ratio
+  inputs:
+  - total_current_assets
+  - total_current_liabilities
+  pages:
+  - 130
+- id: AES_2022_10K:effective_tax_rate:metric
+  question: What was AES's effective tax rate in 2022?
+  kind: metric
+  source: generated from gold values
+  answer: -1.5680473372781065
+  unit: pct
+  inputs:
+  - income_tax
+  - pretax_income
+  pages:
+  - 132
+- id: AES_2022_10K:capex_to_revenue:metric
+  question: What was AES's capex as a percentage of revenue in FY2022?
+  kind: metric
+  source: generated from gold values
+  answer: 0.36070381231671556
+  unit: pct
+  inputs:
+  - capex
+  - revenue
+  pages:
+  - 132
+  - 135
+- id: AES_2022_10K:free_cash_flow:metric
+  question: What was AES's free cash flow in fiscal 2022?
+  kind: metric
+  source: generated from gold values
+  answer: -1836000000
+  unit: usd
+  inputs:
+  - cfo
+  - capex
+  pages:
+  - 135
+- id: AES_2022_10K:revenue:growth
+  question: By how much did AES's revenue grow from 2021 to 2022?
+  kind: growth
+  source: generated from gold values
+  answer: 0.13248361906471592
+  unit: pct
+  inputs:
+  - revenue
+  pages:
+  - 132
