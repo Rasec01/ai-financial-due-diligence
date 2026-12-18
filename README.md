@@ -1,216 +1,138 @@
-# Public Tender Risk Prediction — OpenCoesione
+# AI Financial Due Diligence
 
-## Overview
+Reads company filings and pulls out the financially material information: the statements, debt covenants, what management says in MD&A, accounting red flags, and places where the filing contradicts itself. Every figure it reports is tied to an exact location in the source document.
 
-This project builds a machine-learning system to predict the outcome of EU-co-funded public tenders in Italy before execution begins. Given a project's planned characteristics at the time of tender evaluation — budget, sector, programme type, planned timeline, geographic location — the model estimates the probability that the project will experience significant delay or cost overrun.
-
-The system produces three outputs per project:
-
-| Output | Type | Description |
-|---|---|---|
-| `is_at_risk` | Binary (0/1) | Delay > 90 days OR cost overrun > 10% |
-| `delay_days` | Continuous | Expected execution delay in days |
-| `kpi_completion` | Continuous (0–2) | Weighted KPI achievement ratio |
-
----
-
-## Problem
-
-Public procurement failure is costly and systematic. Italian public investment projects co-financed by EU structural funds have historically shown high rates of delay and budget overrun, with significant regional disparities. The OpenCoesione monitoring platform tracks over 800,000 projects, but evaluation currently relies on manual review and rule-based filters.
-
-The problem: **evaluators need to assess risk before a project starts, not after it fails.** This requires an ex-ante model — one that uses only information available at tender time — rather than a post-hoc analysis of what went wrong.
-
-This project answers the question: *given what we know at the moment of awarding a tender, how likely is this project to be delivered on time and within budget?*
-
----
-
-## Data
-
-**Source:** [OpenCoesione](https://opencoesione.gov.it) — the Italian government's open data platform for EU cohesion policy investment monitoring.
-
-**File:** `progetti_esteso.csv` — the full "tracciato esteso" (extended schema), 199 variables per project.
-
-**Coverage:** EU programming cycles 2007–2013, 2014–2020, and 2021–2027.
-
-**Key variable groups:**
-
-| Section | Variables | Role |
-|---|---|---|
-| Programmazione | EU programme, cycle, fund, thematic objective | Categorical features |
-| CUP classification | Sector, sub-sector, category, nature | Categorical features |
-| Finanziaria | Financing by source, commitments, payments | Numeric features |
-| Tempi (PREV only) | Planned phase start/end dates | → Duration features |
-| Soggetti | Programming body, implementer, beneficiary | Categorical + flags |
-| Indicatori | KPI codes and planned values | Target construction |
-| Avanzamento | Advancement status | **Excluded — ex-post leakage** |
-| Tempi (EFF) | Actual phase completion dates | **Target construction only** |
-
-**Final dataset after cleaning:**
-
-```
-Raw:     ~800,000 rows × 199 columns
-Cleaned: ~750,000 rows × ~95 columns (X) + 5 target columns (y)
-```
-
----
-
-## Methodology
-
-### Model
-
-**CatBoost Gradient Boosted Trees** — chosen for three properties that match this dataset directly:
-
-1. **Native categorical encoding** — the dataset has ~30 string columns (programme codes, sector codes, region/municipality codes). CatBoost encodes them internally using ordered target statistics, avoiding the target-leaking risk of standard target encoding and the dimensionality explosion of one-hot encoding.
-
-2. **Native missing value handling** — many columns have 25–90% missing data. CatBoost builds dedicated "NaN buckets" at each split rather than requiring imputation, which preserves the information that missingness itself carries.
-
-3. **No scaling or log-transformation needed** — financing amounts span six orders of magnitude. CatBoost uses quantile-based splits on oblivious trees, making it scale-invariant. Raw euro amounts are passed directly.
-
-### Pipeline
-
-```
-progetti.csv
-     ↓
-load_raw()          CSV parsing: sep=";", decimal=",", encoding=ISO-8859-1
-                    Date columns: float64 YYYYMMDD → datetime
-     ↓
-clean()             1. Binary flags for high-missingness columns
-                    2. Mega-project detection (≥ €50M) + budget tier
-                    3. Ex-ante temporal features from PREV dates only
-                    4. Programme code decomposition (type / cycle / fund)
-                    5. Row quality filters (5 rules)
-                    6. Target matrix construction
-                    7. Leakage drop (all EFF dates, COSTO_REALIZZATO, REALIZZATO_*)
-                    8. String normalisation for all object columns
-     ↓
-train_test_split()  80/20, stratified on is_at_risk
-     ↓
-get_cat_features()  Auto-detect all object columns → pass to CatBoost
-     ↓
-CatBoostClassifier  cat_features=cat_cols, auto_class_weights="Balanced"
-CatBoostRegressor   delay_days and kpi_completion separately
-     ↓
-SHAP explanations   Feature importance + per-project waterfall charts
-```
-
-### Key design decisions
-
-- **Ex-ante only**: every feature must be available at tender evaluation time. All `DATA_*_EFF_*` columns (actual phase completion dates), `OC_STATO_*` (project status), and `COSTO_REALIZZATO` are excluded — they are outcomes, not predictors.
-- **Targets are built before leakage drop** — the pipeline constructs `y` while EFF columns are still present, then removes them from `X`.
-- **Mega-projects never dropped** — projects ≥ €50M receive `flag_mega_project=1` and `budget_tier=4`. Their risk profile is structurally different and the model learns this.
-
----
+**The point is verifiable accuracy, not the use of an LLM.** Every number in every output carries a citation (page, character span and word box) that is re-checked against the document. Arithmetic is done in Python, never generated. An LLM is optional, and its answers are treated as untrusted: each claim is checked against the filing by deterministic code before it is shown. Whatever cannot be verified goes to a human-review queue.
 
 ## Results
 
-> Results will be updated after model training. Placeholder metrics below.
+On nine 10-K filings (566 hand-annotated values, 97 gold questions, 38 FinanceBench questions). Full details are in [`eval/results.md`](eval/results.md).
 
-### Classification — `is_at_risk`
+| | Development set (6 filings) | Held-out test set (3 filings) |
+|---|---|---|
+| Statement extraction: precision / recall | 100% / 100% | 98.9% / 100% |
+| Wrong number for a concept | 0 of 384 | 0 of 182 |
+| Citations that re-verify against the page | 100% | 100% |
+| Gold questions answered correctly / wrongly / abstained | 65 / 0 / 0 | 32 / 0 / 0 |
+| Covenants (metric, direction, threshold) | 6 of 6, no false positives | 1 of 1, no false positives |
 
-| Metric | Value |
+- **First run on the held-out filings, before any fixes:** 100% precision and 56% recall. The extractor missed things rather than guessing. Fixing the general causes (described in [`eval/results.md`](eval/results.md)) brought recall to 100%. The test set is therefore no longer untouched, and both numbers are reported.
+- **Hallucination detection:** 97.2% of 178 deliberately corrupted claims are caught (wrong figure, wrong year, wrong page, fabricated quote), with 0 false positives on 45 genuine claims.
+- **Contradiction detection:**
+  - No false contradictions on the real filings, where 17 company-level MD&A claims tie out to the statements.
+  - 83% of planted errors are caught: 100% of flipped directions, 94% of 10–15% amount changes, 90% of percentage changes.
+  - 50% of 40–50% amount changes are caught. A change that large is indistinguishable from a segment figure unless something else in the sentence anchors it.
+- **FinanceBench (expert questions on the same filings):**
+  - An evidence page is among the top 5 retrieved pages for 61% of questions.
+  - The system's number matches the expert's on 7 of 9 numeric questions. The other two differ by definition (inventory turnover on average inventory; quick ratio including other current assets).
+
+> **How the gold set was made.** Claude, an AI assistant, made the first pass by reading the page text with a tool independent of this project's parser. César González then checked every value against the highlighted source row with `eval/review_annotations.py`, which records the reviewer and date in each annotation file. Sign conventions (for example, capex and costs stored as positive numbers) follow [`ANNOTATION_GUIDELINES.md`](data/annotations/ANNOTATION_GUIDELINES.md).
+
+## How accuracy is made checkable
+
+```
+ PDF / HTML-iXBRL
+       │  parsing: every word keeps its page, character offsets and box
+       ▼
+ Document ──► statement extraction ──► values, each with a Citation ──┐
+       │          │                                                   │
+       │          ├─ accounting identities (A = L + E, cash roll-forward, CF vs BS cash, GP = revenue − COGS)
+       │          └─ XBRL tie-out (iXBRL filings): extracted value = the filer's own us-gaap tag
+       │                                                              │
+       ├─► retrieval (TF-IDF + BM25, statement routing) ─► QA ────────┤ structured: computed from cited cells
+       │                                                              │ llm (optional): must cite excerpts
+       │                                                              ▼
+       │                                           verifier: citations exist and match; every number is in
+       │                                           the cited text or one arithmetic step from it; years
+       │                                           match; claims agree with the statements
+       ├─► covenants ─► thresholds, compliance, approximate headroom
+       ├─► MD&A ─► tone, stated drivers, company-level claims ─► contradiction check against the statements
+       └─► anomaly screens ─► Beneish M-score, Sloan accruals, cash conversion, growth gaps, margin swings, Benford
+                                                              │
+                         anything unverified or flagged ──────┴──► human-review queue (SQLite) ──► gold set
+```
+
+| Guarantee | How it is enforced |
 |---|---|
-| ROC-AUC | — |
-| Average Precision | — |
-| At-risk rate (dataset) | ~35% |
+| Every figure has a source | `FinancialValue.citation`: page, character span, word box; `verify_value_citation` re-reads the span and parses it back to the number |
+| No generated arithmetic | Ratios, growth rates and sums are computed in `qa/structured.py` from cited inputs; the formula and inputs are returned with the answer |
+| Extraction errors surface | Accounting identities on every statement; XBRL tie-out when tags are available; a failing check lowers confidence and queues the values for review |
+| LLM output is not trusted | `verification/grounding.py` checks each sentence. A number must appear in the cited text (allowing for scale words and rounding) or be derivable from at most two cited numbers. It must agree with the statements for the year it names. Its quotes must match the page, including every digit. |
+| Unverified means reviewed | `review/queue.py`: unsupported answers, failing checks, low-confidence covenants and flagged findings wait for a person; corrections export to the gold format |
 
-### Regression — `delay_days`
-
-| Metric | Value |
-|---|---|
-| MAE | — days |
-| R² | — |
-
-### Regression — `kpi_completion`
-
-| Metric | Value |
-|---|---|
-| MAE | — |
-| R² | — |
-
-### Top predictive variables (expected)
-
-Based on domain knowledge and feature importance from preliminary runs:
-
-1. `planned_total_duration_days` — ambition of the project plan
-2. `OC_CODICE_PROGRAMMA` — which operational programme (structural fund management quality)
-3. `budget_tier` — project scale category
-4. `n_phases_planned` — procedural complexity
-5. `ue_funding_share` — EU co-financing rate (higher = more compliance pressure)
-6. `COD_REGIONE` — regional administrative capacity
-7. `flag_completamento` — signals previously stalled project (strong risk predictor)
-8. `days_to_execution_start` — procurement pipeline lead time
-
----
-
-## Installation
+## Quick start
 
 ```bash
-# 1. Clone or download the project folder
-cd Tesis/
+pip install -r requirements.txt
+python scripts/fetch_data.py            # downloads the 9 filings (SEC 10-Ks via FinanceBench) and checks SHA-256
 
-# 2. Install dependencies
-pip install pandas numpy scikit-learn catboost shap matplotlib seaborn openpyxl pyarrow
+python -m fdd analyse data/filings/3M_2022_10K.pdf --report outputs/3M.html
+python -m fdd ask data/filings/3M_2022_10K.pdf "What was 3M's gross margin in 2022?"
+python -m fdd verify data/filings/3M_2022_10K.pdf "Net sales were \$36.9 billion in 2022." --page 48
 
-# 3. Place your data file in the project folder
-#    Expected: progetti.csv (OpenCoesione tracciato esteso, CSV format)
-
-# 4. Open JupyterLab
-jupyter lab
+uvicorn fdd.api.app:app --reload        # API docs at http://127.0.0.1:8000/docs
+python -m eval.run                      # every metric above; writes eval/results.md
+pytest -q
 ```
 
-**Notebook workflow:**
+Set `ANTHROPIC_API_KEY` to enable LLM answers for questions the structured layer cannot answer. They are verified the same way.
 
-```python
-import sys, os
-sys.path.insert(0, os.getcwd())
+### The report
 
-# Step 1 — clean
-from clean_catboost import run_pipeline, get_cat_features
-X, y = run_pipeline("progetti.csv", outdir="data/")
+`python -m fdd analyse ... --report` writes one self-contained HTML file. The statements, identity checks, ratios, anomaly screens, covenants, MD&A claims and contradictions appear on the left; the filing's pages appear on the right. Clicking any figure scrolls to its page and highlights the exact cell or sentence. A sample for 3M's 2022 10-K is in [`docs/sample_report_3M_2022.html`](docs/sample_report_3M_2022.html).
 
-# Step 2 — explore
-from explore import run_eda_from_files
-run_eda_from_files(x_path="data/X.parquet", y_path="data/y.parquet", outdir="plots/")
+## API
 
-# Step 3 — split
-from sklearn.model_selection import train_test_split
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-cat_cols = get_cat_features(X_train)
+| Method | Path | |
+|---|---|---|
+| POST | `/documents` | Upload a filing (PDF or HTML/iXBRL); runs the full pass |
+| GET | `/documents/{id}/statements` | Canonical values with citations (filter by `concept`, `period`) |
+| GET | `/documents/{id}/checks` | Accounting identities and XBRL tie-outs |
+| GET | `/documents/{id}/anomalies` · `/covenants` · `/mdna` · `/contradictions` | Findings, each cited |
+| POST | `/documents/{id}/ask` | Question answering (`structured`, `extractive`, `llm`, `auto`) with verdicts |
+| POST | `/documents/{id}/verify` | Check any answer, from any source, against the filing |
+| GET | `/documents/{id}/report` | Source-linked HTML report |
+| GET / POST | `/review`, `/review/{item}` | List items; approve, correct or reject |
 
-# Step 4 — train
-from catboost import CatBoostClassifier
-clf = CatBoostClassifier(iterations=1000, depth=6, learning_rate=0.05,
-                         cat_features=cat_cols, auto_class_weights="Balanced",
-                         eval_metric="AUC", random_seed=42)
-clf.fit(X_train, y_train["is_at_risk"],
-        eval_set=(X_test, y_test["is_at_risk"]),
-        early_stopping_rounds=50, verbose=100)
-```
+## Evaluation data
 
----
+- **Filings.** Nine 10-Ks: 3M, Amcor, AMD, Best Buy, Boeing and PepsiCo (development); Johnson & Johnson, AES and CVS Health (held-out test). The PDFs are SEC filings as distributed by [FinanceBench](https://github.com/patronus-ai/financebench). They are downloaded by `scripts/fetch_data.py`, not stored here, and checked against the SHA-256 in each annotation file.
+- **Gold annotations** (`data/annotations/*.yaml`). They contain 566 statement values (current and prior year, ~37 concepts), every financial maintenance covenant with its threshold and compliance statement, and 97 questions with answers computed from the gold values. Rules for ambiguous cases are in [`ANNOTATION_GUIDELINES.md`](data/annotations/ANNOTATION_GUIDELINES.md); for example, which line counts as SG&A, and the sign conventions for tax and capex. The held-out annotations were written before the extractor was run on those filings.
+- **FinanceBench.** The 38 open-source questions about these filings (Islam et al., 2023, *FinanceBench: A New Benchmark for Financial Question Answering*) are scored separately, with their expert answers.
+- **Fault injection** (`eval/faults.py`). The detectors are scored by planting known errors: corrupted claims for the verifier, and edited MD&A sentences for the contradiction check.
+
+## Limitations
+
+- Nine filings are a small sample. The PDF path has been evaluated on these layouts only. The HTML/iXBRL path is tested on a synthetic fixture, because SEC EDGAR was not reachable from the build environment.
+- Scanned PDFs need OCR, which is not included.
+- The contradiction check is deliberately conservative. It only scores MD&A claims it can tie to company-level figures. Segment, organic and adjusted claims are skipped, not checked.
+- Covenant headroom is approximated from GAAP figures. Credit agreements define their own EBITDA and debt.
+- Anomaly screens are screens. AMD's 2022 Beneish score is flagged because of the Xilinx acquisition, a known false-positive pattern; every flag goes to review with that caveat.
+- MD&A tone uses a small built-in finance word list. Point `FDD_LM_DICTIONARY` at the Loughran-McDonald Master Dictionary CSV to use the full lexicon.
+- Retrieval is lexical by default. `SentenceTransformerEmbedder` is ready for a local embedding model.
 
 ## Project structure
 
 ```
-Tesis/
-│
-├── clean_catboost.py     Data cleaning, feature engineering, target construction
-│                         → Exports: run_pipeline(), get_cat_features(), load_raw()
-│
-├── explore.py            EDA suite — 10 charts saved to plots/
-│                         → Exports: run_eda_from_files(), run_eda()
-│
-├── progetti.csv          Raw OpenCoesione data (not committed — download separately)
-│
-├── data/
-│   ├── X.parquet         Cleaned feature matrix (output of clean_catboost.py)
-│   └── y.parquet         Target matrix (delay_days, cost_overrun, kpi_completion,
-│                                        is_at_risk, has_target)
-│
-├── plots/                EDA charts (01_missingness.png … 10_mega_projects.png)
-│
-├── README.md             This file
-├── methodology.md        Detailed technical description of the pipeline
-├── architecture.md       System architecture diagram
-└── results.md            Model metrics and interpretation
+fdd/
+├── models.py              Pydantic models: Document, Citation, FinancialValue, Finding, Covenant, Answer, ReviewItem
+├── parsing/               pdf.py (PyMuPDF word boxes), html.py (HTML + inline XBRL), numbers.py
+├── extraction/            statements.py (locate, read columns, map), taxonomy.py (concepts, label patterns, signs)
+├── verification/          citations.py, identities.py, grounding.py (hallucination detection), xbrl.py
+├── retrieval/index.py     chunking, TF-IDF / dense embedder, BM25, reciprocal-rank fusion
+├── qa/                    structured.py (metrics from cited cells), answer.py (routing, LLM, verification, review)
+├── analysis/              anomalies.py, covenants.py, mdna.py, contradictions.py, text.py
+├── review/queue.py        SQLite review queue
+├── report/html.py         source-linked report
+├── api/app.py             FastAPI
+├── diligence.py           the full pass
+└── pipeline.py            parse, cache, extract, check
+eval/                      extraction.py, qa.py, faults.py, run.py, review_annotations.py, results.md
+data/annotations/          gold set and guidelines
+scripts/fetch_data.py      downloads and checksums the filings
+tests/                     unit, regression and API tests; synthetic iXBRL fixture
 ```
+
+## License
+
+MIT for the code. The filings are public SEC documents. Cite FinanceBench if you use its questions.
