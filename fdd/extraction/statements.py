@@ -31,6 +31,8 @@ TITLES = {
 REJECT_HEAD = re.compile(r"deed of cross|guarantor|parent company|condensed|supplemental|"
                          r"selected financial|summarized|quarterly|unaudited|pro forma|segment", re.I)
 COMPREHENSIVE = re.compile(r"comprehensive", re.I)
+CONTINUES = re.compile(r"(\b(and|or|of|the|for|to|in|net of)|,|-)$", re.I)   # a label that runs on to the next line
+SUMMARY_TITLE = re.compile(r"\b(data|highlights|summary)\b", re.I)   # MD&A tables titled like a statement
 CONTINUED = re.compile(r"\(continued\)|continued", re.I)
 DATE_HDR = re.compile(r"(january|february|march|april|may|june|july|august|september|october|november|december)", re.I)
 
@@ -39,9 +41,10 @@ DATE_HDR = re.compile(r"(january|february|march|april|may|june|july|august|septe
 def _title_line(page: Page, kind: StatementType, max_lines: int = 7):
     for i, ln in enumerate(page.lines[:max_lines]):
         t = ln.text.strip()
-        if len(t) > 110:
-            continue
-        t2 = re.sub(r"^.*?(?=(consolidated|combined|statements?|balance|income statement))", "", t, flags=re.I)
+        if len(t) > 110 or re.search(r"\b(were|was|are|is)\b|as follows|:$", t, re.I):
+            continue                      # a sentence mentioning the statement, not its title
+        t2 = re.sub(r"^.*?(?=(consolidated|combined|income statements?|cash flows? statements?|statements?|balance))", "", t,
+                    count=1, flags=re.I)
         if TITLES[kind].search(t2):
             return i, t
     return None
@@ -62,7 +65,8 @@ def find_statement_pages(doc: Document) -> dict[StatementType, list[int]]:
                 continue
             idx, title = hit
             head = " ".join(ln.text for ln in p.lines[:8])
-            if REJECT_HEAD.search(head) or (kind == StatementType.income and COMPREHENSIVE.search(title)):
+            if REJECT_HEAD.search(head) or (kind == StatementType.income and COMPREHENSIVE.search(title)) \
+                    or SUMMARY_TITLE.search(title):
                 continue
             # an index page lists several statements; a statement page has one title
             if sum(1 for k in StatementType if _title_line(p, k, max_lines=40)) > 1 and _numeric_lines(p) < 15:
@@ -83,7 +87,8 @@ def find_statement_pages(doc: Document) -> dict[StatementType, list[int]]:
         while nxt <= len(doc.pages):
             p = doc.page(nxt)
             head = " ".join(ln.text for ln in p.lines[:6])
-            titled_cont = TITLES[kind].search(re.sub(r"^.*?(?=(consolidated|statements?|balance))", "", head, flags=re.I)) \
+            titled_cont = TITLES[kind].search(re.sub(r"^.*?(?=(consolidated|income statements?|cash flows? statements?|statements?|balance))",
+                                                     "", head, count=1, flags=re.I)) \
                 and CONTINUED.search(head)
             # an untitled continuation: no statement or note title, same period header, mostly numbers
             untitled_cont = (not any(_title_line(p, k) for k in StatementType)
@@ -157,6 +162,21 @@ def _periods(lines, cols, first_data_y: float) -> list[str]:
             # several years on one line, e.g. "Fiscal years ended December 31, 2022, December 25, 2021 and ..."
             best = [y for _, y in sorted(years, key=lambda t: t[0].x0)][: len(cols)]
     if best is None:
+        # fewer years than numeric columns (a stray column from numbers inside labels):
+        # give each year the column its right edge sits over, and leave the others unlabelled
+        for ln in reversed(header):
+            years = [(b, ln.text[s:e].strip(",.()")) for s, e, b in ln.word_boxes if YEAR_RE.match(ln.text[s:e].strip(",.()"))]
+            years = [(b, y) for b, y in years if b.x0 > cols[0] - 200]
+            if len(years) >= 2:
+                lab: list[str | None] = [None] * len(cols)
+                for b, y in years:
+                    j = int(np.argmin([abs(b.x1 - c) for c in cols]))
+                    if abs(b.x1 - cols[j]) <= 30 and lab[j] is None:
+                        lab[j] = y
+                if sum(x is not None for x in lab) == len(years):
+                    best = lab
+                    break
+    if best is None:
         best = [f"col{i + 1}" for i in range(len(cols))]
     return best
 
@@ -178,6 +198,9 @@ def read_statement(doc: Document, kind: StatementType, pages: list[int]) -> Stat
     data_lines = [ln for ln in first.lines if in_cols(ln) >= max(1, len(cols) - 1) and ln.bbox.x0 < cols[0] - 60]
     first_y = min((ln.bbox.y0 for ln in data_lines), default=first.lines[0].bbox.y1)
     periods = _periods(first.lines, cols, first_y)
+    if None in periods:                     # drop columns no year was printed over
+        cols = [c for c, p in zip(cols, periods) if p is not None]
+        periods = [p for p in periods if p is not None]
     head_text = " ".join(ln.text for ln in first.lines[:10])
     scale = detect_scale(head_text)
     title = next((t for i, t in [_title_line(first, kind) or (0, kind.value)]), kind.value)
@@ -205,7 +228,7 @@ def read_statement(doc: Document, kind: StatementType, pages: list[int]) -> Stat
                             section = lab
                 continue
             label = _label_of(ln, cells[0][1])
-            if label and pending_label and label[:1].islower():
+            if label and pending_label and (label[:1].islower() or CONTINUES.search(pending_label[0])):
                 label = pending_label[0] + " " + label
             elif not label and pending_label and abs(pending_label[1].bbox.y1 - ln.bbox.y0) < 14:
                 label = pending_label[0]           # numbers set on their own baseline below/above the label
