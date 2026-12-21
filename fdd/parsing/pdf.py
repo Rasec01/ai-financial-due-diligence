@@ -33,6 +33,19 @@ def _group_lines(words, tol: float = 2.5):
     return [sorted(ws_, key=lambda w: w[0]) for _, ws_ in lines]
 
 
+def _join_split_brackets(ws):
+    """Join a lone ")" to the number before it: some filings print negatives as "(43,935 )"."""
+    out = []
+    for w in ws:
+        if w[4] == ")" and out and out[-1][4].startswith("(") and not out[-1][4].endswith(")") \
+                and w[0] - out[-1][2] < 6:
+            p = out[-1]
+            out[-1] = (p[0], min(p[1], w[1]), w[2], max(p[3], w[3]), p[4] + ")") + tuple(p[5:])
+        else:
+            out.append(w)
+    return out
+
+
 def parse_pdf(path: str | Path, doc_id: str | None = None) -> Document:
     path = Path(path)
     data = path.read_bytes()
@@ -42,6 +55,7 @@ def parse_pdf(path: str | Path, doc_id: str | None = None) -> Document:
         words = [w for w in pg.get_text("words") if w[4].strip()]
         lines, chunks, offset = [], [], 0
         for j, ws in enumerate(_group_lines(words)):
+            ws = _join_split_brackets(ws)
             text, boxes = "", []
             for w in ws:
                 if text:
